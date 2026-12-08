@@ -1135,6 +1135,31 @@ export async function getRelatedMicrositePages(excludeId: number, limit = 3) {
   return filtered.map((p) => ({ ...p, imageUrl: firstImageByPage.get(p.id) ?? null }));
 }
 
+/** The public "Featured Projects" index (src/app/(site)/featured-projects/page.tsx)
+ * — every published, featured microsite page, newest-updated first. Same
+ * featured/published filter as getRelatedMicrositePages above, just without
+ * excluding one page or capping the count, since this IS the full listing
+ * rather than a few cross-link cards. */
+export async function getFeaturedMicrositePages() {
+  const pages = await db.query.micrositePages.findMany({
+    where: and(eq(micrositePages.published, true), eq(micrositePages.featured, true)),
+    orderBy: desc(micrositePages.updatedAt),
+  });
+  if (pages.length === 0) return [];
+
+  const images = await db
+    .select({ pageId: micrositePageImages.pageId, url: micrositePageImages.url })
+    .from(micrositePageImages)
+    .where(inArray(micrositePageImages.pageId, pages.map((p) => p.id)))
+    .orderBy(micrositePageImages.sortOrder);
+  const firstImageByPage = new Map<number, string>();
+  for (const img of images) {
+    if (!firstImageByPage.has(img.pageId)) firstImageByPage.set(img.pageId, img.url);
+  }
+
+  return pages.map((p) => ({ ...p, imageUrl: firstImageByPage.get(p.id) ?? null }));
+}
+
 /** /admin/pages' list view — just enough to show status and link to each
  * editor, not the full joined shape getMicrositePageById returns. */
 export async function getAllMicrositePagesForAdmin() {

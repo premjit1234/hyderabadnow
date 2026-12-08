@@ -20,6 +20,7 @@ export const RESERVED_SLUGS = new Set([
   "complete-profile",
   "cookies",
   "dashboard",
+  "featured-projects",
   "listing",
   "login",
   "messages",

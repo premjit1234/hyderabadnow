@@ -23,6 +23,7 @@ export default async function Header() {
     { href: "/post-listing", label: "Sell" },
     { href: "/browse", label: "All listings" },
     { href: "/projects", label: "Projects" },
+    { href: "/featured-projects", label: "Featured Projects" },
     { href: "/areas", label: "Neighborhood" },
     { href: "/blog", label: "Blog" },
     ...(canPost ? [{ href: "/dashboard", label: "My listings" }] : []),
@@ -94,6 +95,9 @@ export default async function Header() {
           </Link>
           <Link href="/projects" className="border-b-2 border-transparent py-1 hover:border-indigo-600 hover:text-indigo-700">
             Projects
+          </Link>
+          <Link href="/featured-projects" className="border-b-2 border-transparent py-1 hover:border-indigo-600 hover:text-indigo-700">
+            Featured Projects
           </Link>
           <Link href="/areas" className="border-b-2 border-transparent py-1 hover:border-indigo-600 hover:text-indigo-700">
             Neighborhood
